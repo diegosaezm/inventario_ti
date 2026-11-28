@@ -1,0 +1,4 @@
+# Copia estos valores a local.properties (Android Studio crea también sdk.dir)
+SUPABASE_URL=https://TU_PROYECTO.supabase.co/
+SUPABASE_PUBLISHABLE_KEY=TU_CLAVE_PUBLICA_ANON_O_PUBLISHABLE
+BACKEND_URL=http://10.0.2.2:8080/

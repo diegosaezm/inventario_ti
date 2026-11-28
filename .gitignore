@@ -13,3 +13,28 @@
 .externalNativeBuild
 .cxx
 local.properties
+/backend/target/
+*.jks
+*.keystore
+.env
+
+# Configuracion local
+local.properties
+.env
+.env.*
+!.env.example
+
+# Claves de firma
+*.jks
+*.keystore
+*.p12
+
+# Archivos generados
+.gradle/
+**/build/
+**/target/
+app/release/
+
+# Configuracion local de Android Studio
+.idea/
+*.iml

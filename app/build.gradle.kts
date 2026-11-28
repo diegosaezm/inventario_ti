@@ -1,3 +1,6 @@
+
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -34,6 +37,19 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
+    }
+    // Configurar en local.properties (archivo no versionado)
+    val localConfig = Properties().apply {
+        val local = rootProject.file("local.properties")
+        if (local.exists()) local.inputStream().use { load(it) }
+    }
+    fun cfg(name: String): String = localConfig.getProperty(name, "")
+        .replace("\\", "\\\\").replace("\"", "\\\"")
+    defaultConfig {
+        buildConfigField("String", "SUPABASE_URL", "\"${cfg("SUPABASE_URL")}\"")
+        buildConfigField("String", "SUPABASE_KEY", "\"${cfg("SUPABASE_PUBLISHABLE_KEY")}\"")
+        buildConfigField("String", "BACKEND_URL", "\"${cfg("BACKEND_URL").ifBlank { "http://10.0.2.2:8080/" }}\"")
     }
 }
 
@@ -57,4 +73,8 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.1")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.1")
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
 }

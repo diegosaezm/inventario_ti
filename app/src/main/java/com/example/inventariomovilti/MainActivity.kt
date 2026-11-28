@@ -91,7 +91,21 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             MaterialTheme {
-                PantallaInventario(inventarioViewModel)
+                var remoto by remember { mutableStateOf(true) }
+                if (remoto) {
+                    com.example.inventariomovilti.remote.RemoteApp(
+                        onLocal = { remoto = false }
+                    )
+                } else {
+                    Column {
+                        TextButton(onClick = { remoto = true }) {
+                            Text("← Volver al inventario remoto")
+                        }
+                        Box(modifier = Modifier.weight(1f)) {
+                            PantallaInventario(inventarioViewModel)
+                        }
+                    }
+                }
             }
         }
     }
